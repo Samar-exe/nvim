@@ -26,6 +26,17 @@ M.on_attach = function(client, bufnr)
 	map("n", "<leader>ws", "<cmd>FzfLua lsp_workspace_symbols<CR>", opts) -- List all symbols (workspce)
 	map("n", "<leader>gi", "<cmd>FzfLua lsp_implementations<CR>", opts) -- Go to implementations
 
+	-- [ DAP keymaps]
+	if client.name == "" then
+		local dap = require("dap")
+		map("n", "<leader>dc", dap.continue, opts) -- Continue Start
+		map("n", "<leader>do", dap.step_over, opts) -- Step over
+		map("n", "<leader>di", dap.step_into, opts) -- Step into
+		map("n", "<leader>du", dap.step_out, opts) -- Step out
+		map("n", "<leader>db", dap.toggle_breakpoint, opts) -- Toggle breakpoint
+		map("n", "<leader>dr", dap.repl.open, opts) -- Open DAP REPL
+	end
+
 	-- [ Order Imports ]
 	if client.supports_method("textDocument/codeAction") then
 		map("n", "<leader>oi", function()
