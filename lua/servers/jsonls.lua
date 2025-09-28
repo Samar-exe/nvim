@@ -4,4 +4,5 @@ return function(capabilities, on_attach)
 		on_attach = on_attach,
 		filetypes = { "json", "jsonc" },
 	})
+	vim.lsp.enable("jsonls")
 end

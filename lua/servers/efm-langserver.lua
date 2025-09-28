@@ -14,7 +14,9 @@ return function(capabilities, on_attach)
 	local shfmt = require("efmls-configs.formatters.shfmt")
 
 	local cpplint = require("efmls-configs.linters.cpplint")
-	--local clang_format = require("efmls-configs.formatters.clang-format")
+	local clang_format = require("efmls-configs.formatters.clang_format")
+
+	local google_java_format = require("efmls-configs.formatters.google_java_format")
 
 	vim.lsp.config("efm", {
 		on_attach = on_attach,
@@ -24,6 +26,7 @@ return function(capabilities, on_attach)
 			"cpp",
 			"css",
 			"html",
+			"java",
 			"javascript",
 			"javascriptreact",
 			"json",
@@ -45,10 +48,11 @@ return function(capabilities, on_attach)
 		},
 		settings = {
 			languages = {
-				c = { cpplint },
-				cpp = { cpplint },
+				c = { cpplint, clang_format },
+				cpp = { cpplint, clang_format },
 				css = { prettier },
 				html = { prettier },
+				java = { google_java_format },
 				javascript = { eslint_d, prettier },
 				javascriptreact = { eslint_d, prettier },
 				json = { fixjson, eslint_d },

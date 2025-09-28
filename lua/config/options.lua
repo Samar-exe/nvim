@@ -3,7 +3,6 @@
 -- DESC: These are basic settings native to neovim
 --==================================================================================================================
 
-
 -- [ Basic Settings ]
 vim.opt.number = true -- Line numbers
 vim.opt.relativenumber = true -- Relative line numbers
@@ -12,7 +11,7 @@ vim.opt.scrolloff = 10 -- Keep 10 lines above/below cursor
 vim.opt.sidescrolloff = 8 -- Keep 8 columns above/below cursor
 vim.opt.wrap = false -- Don't Wrap Lines
 vim.opt.cmdheight = 1 -- Height of command line
-vim.opt.spelllang = {"en", "de"} -- Setting language for spell-checking
+vim.opt.spelllang = { "en", "de" } -- Setting language for spell-checking
 
 -- [ Tabbing & Indentation ]
 vim.opt.tabstop = 2 -- Tab width
@@ -38,7 +37,7 @@ vim.opt.matchtime = 2 -- How long to show matching bracket
 vim.opt.completeopt = "menuone,noinsert,noselect" -- Completion options
 vim.opt.showmode = false -- Don't show mode in command line
 vim.opt.pumheight = 10 -- Popup menu height
-vim.opt.pumblend = 10 -- Popup menu transparency 
+vim.opt.pumblend = 10 -- Popup menu transparency
 vim.opt.winblend = 0 -- Floating window transparency
 vim.opt.conceallevel = 0 -- Don't hide markup
 vim.opt.lazyredraw = false -- Redraw while executing macros (better UX)
@@ -48,7 +47,7 @@ vim.opt.synmaxcol = 300 -- Syntax highlighting column limit
 
 -- [ File Handling ]
 vim.opt.backup = false -- Don't create backup files
-vim.opt.writebackup  = false -- Don't backup before overwriting
+vim.opt.writebackup = false -- Don't backup before overwriting
 vim.opt.swapfile = false -- Don't create swap files
 vim.opt.undofile = true -- Persistent undo
 vim.opt.updatetime = 300 -- Time in ms to trigger CursorHold
@@ -56,26 +55,26 @@ vim.opt.timeoutlen = 500 -- Time in ms to wait for mapped sequence
 vim.opt.ttimeoutlen = 0 -- No wait for key sequences
 vim.opt.autoread = true -- Auto reload file if changed outside
 vim.opt.autowrite = false -- Don't autosave on some events
-vim.opt.diffopt:append('vertical') -- Vertical diff splits
-vim.opt.diffopt:append('algorithm:patience') -- Better diff algorithm
+vim.opt.diffopt:append("vertical") -- Vertical diff splits
+vim.opt.diffopt:append("algorithm:patience") -- Better diff algorithm
 
 -- Set undo directory and ensure it exists
 local undodir = "~/.local/share/nvim/undodir" -- Undo directory path
 vim.opt.undodir = vim.fn.expand(undodir) -- Expand to full path
 local undodir_path = vim.fn.expand(undodir)
 if vim.fn.isdirectory(undodir_path) == 0 then
-  vim.fn.mkdir(undodir_path, "p") -- Create if not exists
+	vim.fn.mkdir(undodir_path, "p") -- Create if not exists
 end
 
 -- [ Behaviour Settings ]
 vim.opt.errorbells = false -- Disable annoying error sounds
 vim.opt.backspace = "indent,eol,start" -- Make backspace behave naturally
-vim.opt.autochdir = false -- Don't auto change directory 
-vim.opt.iskeyword:append('-') -- Treat dash as part of a word
-vim.opt.path:append('**') -- Search into subfolders if 'gf'
+vim.opt.autochdir = false -- Don't auto change directory
+vim.opt.iskeyword:append("-") -- Treat dash as part of a word
+vim.opt.path:append("**") -- Search into subfolders if 'gf'
 vim.opt.selection = "inclusive" -- Use inclusive selection
 vim.opt.mouse = "a" -- Enable mouse support
-vim.opt.clipboard:append('unnamedplus') -- Use system clipboard
+vim.opt.clipboard:append("unnamedplus") -- Use system clipboard
 vim.opt.modifiable = true -- Allow editing buffers
 vim.opt.encoding = "UTF-8" -- Use UTF-8 encoding
 vim.opt.wildmenu = true -- Enable command-line completion menu
@@ -84,14 +83,14 @@ vim.opt.wildignorecase = true -- Case-insensitive tab completion in commands
 
 -- [ Cursor Settings ]
 vim.opt.guicursor = {
-  "n-v-c:block", -- Normal, Visual, Command-Line
-  "i-ci-ve:line", -- Insert, Command-Line Insert, Visual-exclusive
-  "r-cr:hor20", -- Replace, Command-line Replace
-  "o:hor50", -- Operator-pending
+	"n-v-c:block", -- Normal, Visual, Command-Line
+	"i-ci-ve:line", -- Insert, Command-Line Insert, Visual-exclusive
+	"r-cr:hor20", -- Replace, Command-line Replace
+	"o:hor50", -- Operator-pending
 
--- [Uncomment for blinking cursor]
-  --"a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor", -- All modes: blinking & highlighting groups
-  --"sm:block-blinkwait175-blinkoff150-blinkon175", -- Showmatch mode
+	-- [Uncomment for blinking cursor]
+	--"a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor", -- All modes: blinking & highlighting groups
+	--"sm:block-blinkwait175-blinkoff150-blinkon175", -- Showmatch mode
 }
 
 -- [ Folding Settings ]
