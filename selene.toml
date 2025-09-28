@@ -1,0 +1,8 @@
+[[ignore-undefined]]
+name = "vim"
+
+[[ignore-undefined]]
+name = "use"
+
+[[ignore-undefined]]
+name = "require"
