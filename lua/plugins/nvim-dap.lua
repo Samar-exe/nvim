@@ -18,7 +18,7 @@ return {
 		map("n", "<leader>dc", dap.continue, "DAP: Continue/Start")
 		map("n", "<leader>do", dap.step_over, "DAP: Step over")
 		map("n", "<leader>di", dap.step_into, "DAP: Step into")
-		map("n", "<leader>su", dap.step_out, "DAP: Step out")
+		map("n", "<leader>du", dap.step_out, "DAP: Step out")
 		map("n", "<leader>db", dap.toggle_breakpoint, "DAP: Toggle breakpoint")
 		map("n", "<leader>dB", function()
 			dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
