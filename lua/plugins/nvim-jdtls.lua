@@ -3,7 +3,7 @@ return {
 	dependencies = {
 		"mfussenegger/nvim-dap",
 	},
-	ft = { "java" },
+	ft = { "java", "jsp" },
 	config = function()
 		local function setup_jdtls()
 			local jdtls = require("jdtls")
@@ -83,7 +83,10 @@ return {
 							},
 						},
 						format = {
-							enabled = false,
+							enabled = true,
+						},
+						web = {
+							turnOffJavaValidationForJspFiles = false,
 						},
 					},
 					signatureHelp = { enabled = true },

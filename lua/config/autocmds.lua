@@ -41,3 +41,10 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 		vim.lsp.buf.format({ name = "efm", async = true })
 	end,
 })
+
+vim.api.nvim_create_autocmd("BufWritePost", {
+	pattern = vim.fn.expand("~/.local/state/caelestia/scheme.json"),
+	callback = function()
+		vim.cmd("colorscheme caelestia")
+	end,
+})

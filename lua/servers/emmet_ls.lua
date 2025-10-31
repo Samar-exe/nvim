@@ -11,6 +11,7 @@ return function(capabilities, on_attach)
 			"sass",
 			"scss",
 			"vue",
+			"jsp",
 		},
 	})
 end
